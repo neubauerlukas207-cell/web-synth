@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+*.log
+.env
+.env.*
+.vite/
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
