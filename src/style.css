@@ -1,0 +1,479 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --panel: #131a2e;
+  --panel-2: #1a2340;
+  --line: #263156;
+  --text: #e5e9f5;
+  --muted: #8b95b5;
+  --accent: #22d3ee;
+  --accent-2: #a78bfa;
+  --danger: #f472b6;
+  --cell: #1e2747;
+  --cell-beat: #253058;
+  --kick: #f97316;
+  --snare: #facc15;
+  --clap: #f472b6;
+  --closedHat: #22d3ee;
+  --openHat: #38bdf8;
+  --tom: #a78bfa;
+  --radius: 10px;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(1200px 600px at 10% -10%, #1b2550 0%, transparent 60%), var(--bg);
+  color: var(--text);
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+select {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.45rem 0.8rem;
+  cursor: pointer;
+}
+
+button:hover,
+select:hover {
+  border-color: var(--accent);
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+.key:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button.ghost {
+  background: transparent;
+}
+
+/* --- horní lišta ------------------------------------------------------------------ */
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+  background: rgb(11 16 32 / 0.85);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background:
+    linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 18px rgb(34 211 238 / 0.45);
+}
+
+.transport {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--muted);
+}
+
+.field input[type='number'] {
+  width: 4.2rem;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.4rem 0.5rem;
+}
+
+.field output {
+  min-width: 2.8rem;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.play {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 7.5rem;
+  justify-content: center;
+  font-weight: 600;
+  background: linear-gradient(135deg, #0e7490, #6d28d9);
+  border: none;
+}
+
+.play .icon {
+  width: 0;
+  height: 0;
+  border-left: 11px solid currentColor;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+}
+
+.play.playing {
+  background: linear-gradient(135deg, #be185d, #7c3aed);
+}
+
+.play.playing .icon {
+  width: 11px;
+  height: 11px;
+  border: none;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+/* --- rozvržení -------------------------------------------------------------------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  grid-template-areas:
+    'drums scope'
+    'roll synth'
+    'roll fx'
+    'keys keys';
+  gap: 1rem;
+  padding: 1rem 1.25rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.drums { grid-area: drums; }
+.scope { grid-area: scope; }
+.roll { grid-area: roll; }
+.synth { grid-area: synth; }
+.fx { grid-area: fx; }
+.keyboard { grid-area: keys; }
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'drums' 'scope' 'roll' 'synth' 'fx' 'keys';
+    padding: 0.75rem;
+  }
+}
+
+.panel {
+  background: linear-gradient(180deg, var(--panel), #10172a);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem 1rem;
+  min-width: 0;
+}
+
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.panel-head select {
+  margin-left: auto;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* --- sekvencer bicích ------------------------------------------------------------- */
+
+#drum-grid,
+#roll-grid {
+  overflow-x: auto;
+}
+
+.drum-grid {
+  display: grid;
+  grid-template-columns: 7.5rem repeat(16, minmax(1.9rem, 1fr));
+  gap: 5px;
+  min-width: 640px;
+}
+
+.track-label {
+  text-align: left;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.6rem;
+  border-left: 3px solid var(--track, var(--accent));
+}
+
+.step {
+  aspect-ratio: 1;
+  padding: 0;
+  background: var(--cell);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  transition: background 0.08s, transform 0.08s;
+}
+
+.step.beat {
+  background: var(--cell-beat);
+}
+
+.step.on {
+  background: color-mix(in srgb, var(--track) 70%, transparent);
+}
+
+.step.accent {
+  background: var(--track);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--track) 70%, transparent);
+}
+
+.step.playing {
+  border-color: #fff;
+}
+
+.step.on.playing {
+  transform: scale(1.08);
+}
+
+.track-kick { --track: var(--kick); }
+.track-snare { --track: var(--snare); }
+.track-clap { --track: var(--clap); }
+.track-closedHat { --track: var(--closedHat); }
+.track-openHat { --track: var(--openHat); }
+.track-tom { --track: var(--tom); }
+
+/* --- klavírní roll ---------------------------------------------------------------- */
+
+.roll-grid {
+  display: grid;
+  grid-template-columns: 3rem repeat(16, minmax(1.9rem, 1fr));
+  gap: 2px;
+  min-width: 600px;
+}
+
+.roll-label {
+  font-size: 0.7rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  padding-left: 0.4rem;
+  border-radius: 4px;
+  background: #d8deef1a;
+}
+
+.roll-label.black {
+  background: transparent;
+}
+
+.cell {
+  height: 1.05rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: var(--cell);
+}
+
+.cell.black {
+  background: #172041;
+}
+
+.cell.beat {
+  box-shadow: inset 2px 0 0 #2f3b69;
+}
+
+.cell.on {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 8px rgb(34 211 238 / 0.45);
+}
+
+.cell.playing {
+  border-color: rgb(255 255 255 / 0.55);
+}
+
+/* --- ovládací prvky --------------------------------------------------------------- */
+
+.groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem 1rem;
+}
+
+.group h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.control {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.1rem 0.5rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.82rem;
+}
+
+.control label {
+  color: var(--muted);
+}
+
+.control output {
+  grid-row: 1;
+  grid-column: 2;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+}
+
+.control input[type='range'],
+.control select {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.control select {
+  padding: 0.3rem 0.5rem;
+}
+
+input[type='range'] {
+  accent-color: var(--accent);
+}
+
+/* --- vizualizace ------------------------------------------------------------------ */
+
+.scope canvas {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  background: #0a0f1f;
+  border: 1px solid var(--line);
+}
+
+#spectrum {
+  height: 130px;
+  margin-bottom: 0.6rem;
+}
+
+#wave {
+  height: 80px;
+}
+
+/* --- klávesnice ------------------------------------------------------------------- */
+
+#keyboard {
+  overflow-x: auto;
+}
+
+.keys {
+  --white-w: max(2.2rem, calc(100% / var(--white-count)));
+  --black-w: calc(var(--white-w) * 0.6);
+  position: relative;
+  display: flex;
+  height: 140px;
+  min-width: calc(var(--white-count) * 2.2rem);
+  user-select: none;
+  touch-action: none;
+}
+
+.key.white {
+  flex: 1 0 var(--white-w);
+  background: linear-gradient(180deg, #f8fafc, #dbe3f3);
+  border: 1px solid #94a3b8;
+  border-radius: 0 0 6px 6px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.4rem;
+  color: #475569;
+  font-size: 0.7rem;
+}
+
+.key.black {
+  position: absolute;
+  top: 0;
+  width: var(--black-w);
+  height: 62%;
+  background: linear-gradient(180deg, #1e293b, #020617);
+  border-radius: 0 0 5px 5px;
+  z-index: 1;
+}
+
+.key.white.active {
+  background: linear-gradient(180deg, #a5f3fc, #22d3ee);
+}
+
+.key.black.active {
+  background: linear-gradient(180deg, #7c3aed, #4c1d95);
+}
+
+/* --- oznámení --------------------------------------------------------------------- */
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translate(-50%, 1rem);
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background: var(--panel-2);
+  border: 1px solid var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+#toast.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
