@@ -1,6 +1,8 @@
 /**
  * Rozdělí výstup AnalyserNode.getByteFrequencyData do `bars` sloupců s logaritmickým
  * rozestupem frekvencí (jako slyší ucho). Každý sloupec je maximum svých binů, 0–1.
+ * Sousední pásma se nepřekrývají; jen v basech, kde je pásmo užší než jeden bin,
+ * sdílí víc sloupců stejný bin.
  */
 export function logBands(
   data: ArrayLike<number>,
@@ -17,7 +19,7 @@ export function logBands(
     const lo = minHz * Math.pow(top / minHz, b / bars)
     const hi = minHz * Math.pow(top / minHz, (b + 1) / bars)
     const from = Math.min(data.length - 1, Math.floor(lo / binHz))
-    const to = Math.min(data.length - 1, Math.max(from, Math.ceil(hi / binHz) - 1))
+    const to = Math.min(data.length - 1, Math.max(from, Math.floor(hi / binHz) - 1))
     let max = 0
     for (let i = from; i <= to; i++) max = Math.max(max, data[i] ?? 0)
     result.push(max / 255)
