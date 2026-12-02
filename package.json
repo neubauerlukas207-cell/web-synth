@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "e2e": "playwright test",
+    "e2e": "playwright test --project=chromium",
     "screenshot": "playwright test --project=screenshot"
   },
   "devDependencies": {
